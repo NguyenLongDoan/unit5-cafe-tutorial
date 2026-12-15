@@ -22,5 +22,15 @@ $drinks = [
 foreach ($drinks as $d) {
     $insert->execute($d);
 }
+$insertUser = $db->prepare('INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)');
 
-echo 'Loaded ' . count($drinks) . " drinks.\n";
+$users = [
+    ['Alex Morgan', 'alex@example.com',  'cafe1234', 'customer'],
+    ['Sam Jones',   'sam@example.com',   'cafe1234', 'customer'],
+    ['Cafe Admin',  'admin@example.com', 'cafe1234', 'admin'],
+];
+
+foreach ($users as $u) {
+    $insertUser->execute([$u[0], $u[1], password_hash($u[2], PASSWORD_DEFAULT), $u[3]]);
+}
+echo 'Loaded ' . count($drinks) . ' drinks and ' . count($users) . " users.\n";

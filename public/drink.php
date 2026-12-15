@@ -18,7 +18,7 @@ $drink = $stmt->fetch();
     <div class="col-md-6">
       <h1><?= htmlspecialchars($drink['name']) ?></h1>
       <p><?= htmlspecialchars($drink['description']) ?></p>
-      <p class="fw-bold">&pound;<?= number_format($drink['price'], 2) ?></p>
+      <p class="fw-bold">&pound;<?= number_format($drink['price'], 2) ?></p
       <?php if ($drink['stock'] == 0): ?>
       <span class="badge text-bg-secondary mb-2">Sold out</span>
       <?php endif; ?>
